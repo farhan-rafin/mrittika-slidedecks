@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Building Technology I — Exam Prep: Concrete &amp; Brick</title>
+<style>
+:root{
+  --bg:#f7f6f2;
+  --bg-alt:#ffffff;
+  --card:#ffffff;
+  --text:#1e2430;
+  --text-dim:#5a6270;
+  --accent:#b3401f;
+  --accent2:#1f6f5c;
+  --accent3:#2c5f9e;
+  --border:#e3ddd2;
+  --shadow: 0 2px 10px rgba(30,36,48,0.06);
+  --code-bg:#f0ece2;
+  --tag-bg:#f1e8dc;
+  --good:#1f7a4d;
+  --bad:#b3311f;
+  --radius:14px;
+  --font-body: "Segoe UI", "Noto Sans", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --font-head: "Georgia", "Noto Serif", serif;
+}
+[data-theme="dark"]{
+  --bg:#161a22;
+  --bg-alt:#1d2230;
+  --card:#1e2330;
+  --text:#eef0f4;
+  --text-dim:#a7afc0;
+  --accent:#ef7b52;
+  --accent2:#5fcbab;
+  --accent3:#7db0f2;
+  --border:#333a4a;
+  --shadow: 0 2px 14px rgba(0,0,0,0.35);
+  --code-bg:#262c3b;
+  --tag-bg:#2a2f40;
+  --good:#5fcf8f;
+  --bad:#ff8a75;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161a22;
+    --bg-alt:#1d2230;
+    --card:#1e2330;
+    --text:#eef0f4;
+    --text-dim:#a7afc0;
+    --accent:#ef7b52;
+    --accent2:#5fcbab;
+    --accent3:#7db0f2;
+    --border:#333a4a;
+    --shadow: 0 2px 14px rgba(0,0,0,0.35);
+    --code-bg:#262c3b;
+    --tag-bg:#2a2f40;
+    --good:#5fcf8f;
+    --bad:#ff8a75;
+  }
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font-body);
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+.app{max-width:1180px;margin:0 auto;padding:0 20px 80px;}
+
+/* HEADER */
+header.top{
+  position:sticky;top:0;z-index:50;
+  background:var(--bg-alt);
+  border-bottom:1px solid var(--border);
+  padding:12px 20px;
+  display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;
+  box-shadow:var(--shadow);
+}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--font-head);}
+.brand .dot{width:12px;height:12px;border-radius:50%;background:var(--accent);display:inline-block;}
+.brand h1{font-size:1.05rem;margin:0;font-weight:700;letter-spacing:.2px;}
+.brand small{display:block;color:var(--text-dim);font-size:.72rem;font-family:var(--font-body);}
+
+nav.tabs{display:flex;flex-wrap:wrap;gap:6px;}
+nav.tabs button{
+  border:1px solid var(--border);
+  background:var(--card);
+  color:var(--text);
+  padding:8px 14px;
+  border-radius:999px;
+  font-size:.85rem;
+  cursor:pointer;
+  font-weight:600;
+  transition:.15s;
+}
+nav.tabs button:hover{border-color:var(--accent);}
+nav.tabs button.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+
+.toggle-btn{
+  border:1px solid var(--border);background:var(--card);color:var(--text);
+  padding:8px 12px;border-radius:999px;cursor:pointer;font-size:.85rem;font-weight:600;
+}
+
+/* HERO */
+.hero{
+  margin:26px 0 18px;
+  padding:26px 28px;
+  border-radius:var(--radius);
+  background:linear-gradient(135deg, var(--card), var(--bg-alt));
+  border:1px solid var(--border);
+  box-shadow:var(--shadow);
+}
+.hero h2{font-family:var(--font-head);font-size:1.7rem;margin:0 0 8px;}
+.hero p{color:var(--text-dim);margin:4px 0;}
+.hero .countdown{
+  display:inline-block;margin-top:10px;padding:8px 16px;border-radius:999px;
+  background:var(--accent);color:#fff;font-weight:700;font-size:.85rem;
+}
+.quicklinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;}
+.quicklinks a{
+  text-decoration:none;color:var(--text);background:var(--tag-bg);
+  padding:8px 14px;border-radius:10px;font-size:.85rem;font-weight:600;border:1px solid var(--border);
+}
+.quicklinks a:hover{border-color:var(--accent);}
+
+/* SECTIONS */
+section.page{display:none;}
+section.page.active{display:block;animation:fade .25s ease;}
+@keyframes fade{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:translateY(0);}}
+
+h2.section-title{
+  font-family:var(--font-head);
+  font-size:1.5rem;
+  margin:34px 0 14px;
+  padding-bottom:8px;
+  border-bottom:2px solid var(--accent);
+  display:inline-block;
+}
+h3.sub{font-size:1.05rem;margin:22px 0 8px;color:var(--accent3);font-weight:700;}
+
+/* SLIDE CARDS */
+.deck{display:grid;gap:16px;grid-template-columns:1fr;}
+.slide{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:20px 22px;
+  box-shadow:var(--shadow);
+}
+.slide .kicker{
+  font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);font-weight:700;margin-bottom:6px;
+}
+.slide h4{margin:0 0 10px;font-size:1.15rem;font-family:var(--font-head);}
+.slide p{margin:6px 0;color:var(--text);}
+.slide ul{margin:8px 0;padding-left:20px;}
+.slide li{margin:4px 0;}
+.note-box{
+  background:var(--tag-bg);
+  border-left:4px solid var(--accent2);
+  padding:10px 14px;
+  border-radius:8px;
+  margin-top:10px;
+  font-size:.92rem;
+}
+.note-box b{color:var(--accent2);}
+.warn-box{
+  background:var(--tag-bg);
+  border-left:4px solid var(--bad);
+  padding:10px 14px;
+  border-radius:8px;
+  margin-top:10px;
+  font-size:.92rem;
+}
+.warn-box b{color:var(--bad);}
+.formula{
+  font-family:"Cascadia Code", "Consolas", monospace;
+  background:var(--code-bg);
+  padding:10px 14px;
+  border-radius:8px;
+  margin:10px 0;
+  display:inline-block;
+  font-size:.95rem;
+}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+@media(max-width:700px){.two-col{grid-template-columns:1fr;}}
+.tag{display:inline-block;background:var(--tag-bg);border:1px solid var(--border);border-radius:999px;padding:3px 10px;font-size:.75rem;font-weight:700;margin:2px 4px 2px 0;color:var(--accent3);}
+
+/* VISUALS */
+.visual-wrap{background:var(--code-bg);border-radius:10px;padding:14px;margin-top:12px;display:flex;justify-content:center;overflow-x:auto;}
+svg{max-width:100%;height:auto;}
+.svg-caption{text-align:center;font-size:.78rem;color:var(--text-dim);margin-top:6px;}
+
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.88rem;}
+th,td{border:1px solid var(--border);padding:7px 10px;text-align:left;}
+th{background:var(--tag-bg);}
+
+/* TIMELINE */
+.timeline{position:relative;margin:20px 0;padding-left:26px;border-left:3px solid var(--accent);}
+.tl-item{margin-bottom:18px;position:relative;}
+.tl-item::before{content:"";position:absolute;left:-33px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--accent);border:2px solid var(--bg-alt);}
+.tl-item .yr{font-weight:800;color:var(--accent);font-size:.85rem;}
+.tl-item p{margin:2px 0 0;font-size:.9rem;color:var(--text-dim);}
+
+/* FLASHCARDS */
+.flash-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:16px;}
+.flashcard{
+  perspective:1000px;height:170px;cursor:pointer;
+}
+.flashcard-inner{
+  position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d;
+}
+.flashcard.flipped .flashcard-inner{transform:rotateY(180deg);}
+.flashcard-face{
+  position:absolute;inset:0;backface-visibility:hidden;
+  border-radius:12px;padding:16px;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  border:1px solid var(--border);box-shadow:var(--shadow);font-size:.92rem;
+}
+.flashcard-front{background:var(--card);color:var(--text);font-weight:700;}
+.flashcard-back{background:var(--accent);color:#fff;transform:rotateY(180deg);font-weight:500;font-size:.85rem;}
+.flash-hint{text-align:center;color:var(--text-dim);font-size:.78rem;margin-top:14px;}
+
+/* QUIZ */
+.quiz-progress{
+  display:flex;justify-content:space-between;align-items:center;margin:14px 0;
+  background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 16px;
+}
+#quizScore{font-weight:700;color:var(--accent);}
+.qcard{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:18px 20px;margin-bottom:16px;box-shadow:var(--shadow);
+}
+.qcard .qmeta{display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap;}
+.qnum{font-weight:800;color:var(--accent3);}
+.qtext{font-weight:700;margin:8px 0 12px;font-size:1rem;}
+.options{display:grid;gap:8px;}
+.opt{
+  text-align:left;padding:10px 14px;border-radius:10px;border:1px solid var(--border);
+  background:var(--bg-alt);cursor:pointer;font-size:.92rem;color:var(--text);
+}
+.opt:hover{border-color:var(--accent3);}
+.opt.correct{background:rgba(31,122,77,.15);border-color:var(--good);color:var(--good);font-weight:700;}
+.opt.wrong{background:rgba(179,49,31,.15);border-color:var(--bad);color:var(--bad);font-weight:700;}
+.opt[disabled]{cursor:default;}
+.tf-row{display:flex;gap:10px;}
+.tf-row .opt{flex:1;text-align:center;}
+.fib-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+.fib-row input{
+  padding:9px 12px;border-radius:8px;border:1px solid var(--border);background:var(--bg-alt);color:var(--text);font-size:.9rem;flex:1;min-width:160px;
+}
+.fib-row button{
+  padding:9px 16px;border-radius:8px;border:none;background:var(--accent3);color:#fff;font-weight:700;cursor:pointer;font-size:.85rem;
+}
+.desc-btn{
+  padding:8px 14px;border-radius:8px;border:1px solid var(--border);background:var(--bg-alt);color:var(--accent);
+  font-weight:700;cursor:pointer;font-size:.85rem;
+}
+.answer-reveal{
+  margin-top:10px;padding:12px 14px;border-radius:10px;background:var(--tag-bg);border-left:4px solid var(--accent2);
+  font-size:.9rem;display:none;
+}
+.answer-reveal.show{display:block;}
+.feedback{margin-top:8px;font-weight:700;font-size:.88rem;display:none;}
+.feedback.show{display:block;}
+.feedback.right{color:var(--good);}
+.feedback.wrong{color:var(--bad);}
+
+footer{margin-top:50px;text-align:center;color:var(--text-dim);font-size:.8rem;padding-bottom:20px;}
+
+.pill-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 20px;}
+.pill-row button{
+  border:1px solid var(--border);background:var(--card);color:var(--text);padding:7px 14px;border-radius:999px;font-size:.8rem;font-weight:700;cursor:pointer;
+}
+.pill-row button.active{background:var(--accent3);color:#fff;border-color:var(--accent3);}
+.qcard.hidden{display:none;}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <span class="dot"></span>
+    <div>
+      <h1>Building Technology I — ARC 2301</h1>
+      <small>Concrete &amp; Brick · Last-minute Exam Prep Deck</small>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button data-target="overview" class="active">Overview</button>
+    <button data-target="concrete">Concrete</button>
+    <button data-target="brick">Brick</button>
+    <button data-target="flashcards">Flashcards</button>
+    <button data-target="quiz">Quiz</button>
+  </nav>
+  <button class="toggle-btn" id="themeToggle">🌙 Dark mode</button>
+</header>
+
+<div class="app">
+
+  <!-- OVERVIEW -->
+  <section class="page active" id="overview">
+    <div class="hero">
+      <h2>You've got this. 4-hour sprint plan.</h2>
+      <p>This deck compresses your Concrete lecture (Lectures 01–05) and Brick lecture + reading material into digestible sections, memory notes, visuals, flashcards, and a full mock quiz with instant answers.</p>
+      <div class="countdown">⏱ Suggested plan: 60 min Concrete → 45 min Brick → 30 min Flashcards → 60 min Quiz → 15 min Re-check weak spots</div>
+      <div class="quicklinks">
+        <a href="#" data-target="concrete">🧱 Go to Concrete</a>
+        <a href="#" data-target="brick">🟥 Go to Brick</a>
+        <a href="#" data-target="flashcards">🃏 Flashcards</a>
+        <a href="#" data-target="quiz">📝 Take the Quiz</a>
+      </div>
+    </div>
+
+    <h2 class="section-title">What this exam is really testing</h2>
+    <div class="two-col">
+      <div class="slide">
+        <div class="kicker">Concrete</div>
+        <h4>Core idea</h4>
+        <p>Concrete = <b>Binding material + Inert material (Aggregate) + Water</b>. Everything else (types, properties, workability, defects) is built on this one equation.</p>
+        <ul>
+          <li>Know the <b>ratios</b> (1:2:4, 1:2:5, 1:3:6) — these get asked directly.</li>
+          <li>Know <b>why</b> water is added (adhesion, workability, hydration) — not just what.</li>
+          <li>Segregation / Bleeding / Laitance are commonly confused — know the difference.</li>
+        </ul>
+      </div>
+      <div class="slide">
+        <div class="kicker">Brick</div>
+        <h4>Core idea</h4>
+        <p>Brick = <b>baked clay</b>, an artificial stone. The manufacturing sequence (Selection → Preparation → Molding → Drying → Burning) is the backbone of almost every exam question.</p>
+        <ul>
+          <li>Memorize the <b>6 chemical components of clay</b> and what each one does.</li>
+          <li>Know <b>Hoffman's Kiln</b> numbers (36ft × 15ft × 8ft, 25,000 bricks/compartment).</li>
+          <li>10-point "Brick vs Stone" comparison is a classic descriptive question.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONCRETE -->
+  <section class="page" id="concrete">
+    <h2 class="section-title">🧱 Concrete — Full Topic Walkthrough</h2>
+
+    <div class="deck">
+
+      <div class="slide">
+        <div class="kicker">1 · Introduction</div>
+        <h4>Concrete is an artificial stone</h4>
+        <p>Concrete is manufactured from a mixture of <b>binding materials</b> and <b>inert materials</b> with <b>water</b>. It's a chemically combined mass where the inert material acts as a <b>filler</b> and the binding material acts as a <b>binder</b>.</p>
+        <div class="formula">Concrete = Binding material + Inert material + Water</div>
+        <div class="note-box"><b>Remember:</b> Binder = cement/lime (glue). Filler = aggregates (bulk/volume). Water = activates the glue + gives workability.</div>
+      </div>
+
+      <div class="slide">
+        <div class="kicker">2 · History</div>
+        <h4>Concrete historical timeline</h4>
+        <div class="timeline">
+          <div class="tl-item"><span class="yr">3000 BC</span><p>Egyptians used mud + straw to bind bricks; gypsum &amp; lime mortars used in pyramids.</p></div>
+          <div class="tl-item"><span class="yr">300 BC – 476 AD</span><p>Romans used Pozzolanic cement (volcanic ash + lime + stone/tile + water) for Appian Way, Roman baths, Colosseum, Pantheon.</p></div>
+          <div class="tl-item"><span class="yr">142 AD</span><p>Dome of the Pantheon (Rome) built in Pozzolanic concrete — still standing today.</p></div>
+          <div class="tl-item"><span class="yr">1793</span><p>John Smeaton used hydraulic lime to rebuild the Eddystone Lighthouse, England.</p></div>
+          <div class="tl-item"><span class="yr">1824</span><p>Joseph Aspdin (England) invented <b>Portland Cement</b> by burning ground chalk with clay in a lime kiln.</p></div>
+          <div class="tl-item"><span class="yr">1836</span><p>First systematic tensile/compressive strength test performed in Germany.</p></div>
+          <div class="tl-item"><span class="yr">1867</span><p>Joseph Monier (France) reinforced flower pots with wire — birth of reinforced concrete.</p></div>
+        </div>
+        <div class="note-box"><b>Pozzolanic concrete recipe:</b> Volcanic ash (from Pozzuoli, near Vesuvius) + Lime + Small stone/broken tile + Water.</div>
+      </div>
+
+      <div class="slide">
+        <div class="kicker">3 · Components</div>
+        <h4>The 3 building blocks</h4>
+        <div class="visual-wrap">
+          <svg viewBox="0 0 640 190" width="640">
+            <rect x="10" y="50" width="150" height="90" rx="10" fill="var(--accent)" opacity="0.15" stroke="var(--accent)" stroke-width="2"/>
+            <text x="85" y="90" text-anchor="middle" fill="var(--text)" font-size="14" font-weight="700">Binding</text>
+            <text x="85" y="108" text-anchor="middle" fill="var(--text)" font-size="12">Cement / Lime</text>
+            <text x="85" y="124" text-anchor="middle" fill="var(--text-dim)" font-size="11">(the "binder")</text>
+            <text x="180" y="100" text-anchor="middle" fill="var(--text-dim)" font-size="22">+</text>
+            <rect x="210" y="50" width="150" height="90" rx="10" fill="var(--accent2)" opacity="0.15" stroke="var(--accent2)" stroke-width="2"/>
+            <text x="285" y="90" text-anchor="middle" fill="var(--text)" font-size="14" font-weight="700">Inert / Aggregate</text>
+            <text x="285" y="108" text-anchor="middle" fill="var(--text)" font-size="12">Fine + Coarse</text>
+            <text x="285" y="124" text-anchor="middle" fill="var(--text-dim)" font-size="11">(the "filler")</text>
+            <text x="380" y="100" text-anchor="middle" fill="var(--text-dim)" font-size="22">+</text>
+            <rect x="410" y="50" width="150" height="90" rx="10" fill="var(--accent3)" opacity="0.15" stroke="var(--accent3)" stroke-width="2"/>
+            <text x="485" y="90" text-anchor="middle" fill="var(--text)" font-size="14" font-weight="700">Water</text>
+            <text x="485" y="108" text-anchor="middle" fill="var(--text)" font-size="12">Hydration</text>
+            <text x="485" y="124" text-anchor="middle" fill="var(--text-dim)" font-size="11">(activates binder)</text>
+          </svg>
+        </div>
+        <p><b>Aggregates</b> = the inert materials, split into two types:</p>
+        <div class="two-col">
+          <div class="note-box"><b>Fine aggregate</b> — Sand &amp; Surki. Not larger than 3/16 inch (4.76mm) diameter.</div>
+          <div class="note-box"><b>Coarse aggregate</b> — Broken Khoa (broken brick), broken stones, gravel, pebbles. Size 3/16 in. to 2 in.</div>
+        </div>
+      </div>
+
+      <div class="slide">
+        <div class="kicker">4 · Functions &amp; Qualities of Aggregates</div>
+        <h4>How the mix actually fits together</h4>
+        <p>Aggregates give <b>volume</b> to concrete. In theory: voids in coarse aggregate are filled by fine aggregate, and voids in fine aggregate are filled by the binder. Finally, the binder + water bind everything into a solid mass.</p>
+        <div class="visual-wrap">
+          <svg viewBox="0 0 500 130" width="500">
+            <circle cx="60" cy="65" r="28" fill="var(--accent2)" opacity="0.3"/>
+            <circle cx="105" cy="80" r="20" fill="var(--accent2)" opacity="0.3"/>
+            <circle cx="50" cy="100" r="16" fill="var(--accent2)" opacity="0.3"/>
+            <text x="80" y="20" text-anchor="middle" font-size="11" fill="var(--text-dim)">Coarse aggregate (voids)</text>
+            <text x="220" y="65" text-anchor="middle" font-size="20" fill="var(--text-dim)">→ filled by →</text>
+            <rect x="300" y="40" width="150" height="60" rx="8" fill="var(--accent)" opacity="0.25"/>
+            <text x="375" y="75" text-anchor="middle" font-size="12" fill="var(--text)">Fine aggregate + binder + water</text>
+          </svg>
+        </div>
+        <ul>
+          <li><b>3/4 (three quarters)</b> of the volume of concrete is occupied by aggregates.</li>
+          <li>Weak aggregates cannot produce strong concrete.</li>
+          <li>Good aggregates give higher volume stability &amp; better durability.</li>
+          <li>Must be clean, strong, durable, well-graded, and free from salts/coal/impurities.</li>
+        </ul>
+      </div>
+
+      <div class="slide">
+        <div class="kicker">5 · Functions of Water</div>
+        <h4>Why water matters (3 jobs)</h4>
+        <ul>
+          <li><b>Adhesion:</b> wets aggregate surface so it can bond.</li>
+          <li><b>Workability:</b> creates a plastic mixture, making it easy to place in the desired position.</li>
+          <li><b>Hydration:</b> needed for cementing materials to set/harden during curing.</li>
+        </ul>
+      </div>
+
+      <div class="slide">
+        <div class="kicker">6 · Classification</div>
+        <h4>Two types of concrete</h4>
+        <div class="two-col">
+          <div class="note-box">
+            <b>Lime Concrete</b> = Lime + Surki + Khoa/Stone + Water<br>
+            Ratio: <b>1:2:5</b> (unless otherwise specified)<br>
+            Steps: dry-mix lime+surki → add soaked khoa/stone, mix again → add water gradually.<br>
+            Use: mainly <b>foundations &amp; terrace roofing</b>.
+          </div>
+          <div class="note-box">
+            <b>Cement Concrete</b> = Cement + Sand + Khoa/Stone + Water<br>
+            Ratio: <b>1:2:4</b> or <b>1:3:6</b> (unless otherwise specified)<br>
+            Steps: dry-mix fine aggregate+cement → add coarse aggregate, mix → add water gradually.
+          </div>
+        </div>
+        <div class="warn-box"><b>Exam trap:</b> Concrete must be used within <b>45 minutes</b> of mixing. Left-over/overnight concrete must never be used. Curing continues for <b>28 days</b>.</div>
+      </div>
+
+      <div class="slide">
+        <div class="kicker">7 · Advantages &amp; Limitations</div>
+        <div class="two-col">
+          <div>
+            <h4 style="color:var(--good)">✔ Advantages</h4>
+            <ul>
+              <li>Economical when ingredients are available</li>
+              <li>Long life, low maintenance</li>
+              <li>Doesn't disintegrate, corrode or decay easily</li>
+              <li>Can be molded/cast into almost any shape</li>
+              <li>Work-at-site reduces cost</li>
+              <li>Fire safety</li>
+              <li>Resistant to wind, water, insects</li>
+            </ul>
+          </div>
+          <div>
+            <h4 style="color:var(--bad)">✘ Limitations</h4>
+            <ul>
+              <li>Low tensile strength</li>
+              <li>Low ductility / less bending</li>
+              <li>Low strength-to-weight ratio</li>
+              <li>Susceptible to cracking</li>
+            </ul>
+          </div>
+        </div>
+        <div class="visual-wrap">
+          <svg viewBox="0 0 420 140" width="420">
+            <path d="M20,50 Q210,110 400,50" stroke="var(--text)" stroke-width="6" fill="none"/>
+            <line x1="210" y1="20" x2="210" y2="60" stroke="var(--accent3)" stroke-width="3" marker-end="url(#arrow)"/>
+            <text x="210" y="14" text-anchor="middle" font-size="11" fill="var(--accent3)">Load</text>
+            <line x1="120" y1="45" x2="150" y2="45" stroke="var(--bad)" stroke-width="3"/>
+            <line x1="300" y1="45" x2="270" y2="45" stroke="var(--bad)" stroke-width="3"/>
+            <text x="140" y="35" font-size="10" fill="var(--bad)">Compression</text>
+            <text x="255" y="35" font-size="10" fill="var(--bad)">Compression</text>
+            <line x1="140" y1="85" x2="110" y2="85" stroke="var(--accent2)" stroke-width="3"/>
+            <line x1="280" y1="85" x2="310" y2="85" stroke="var(--accent2)" stroke-width="3"/>
+            <text x="70" y="100" font-size="10" fill="var(--accent2)">Tension (weak zone)</text>
+          </svg>
+        </div>
+        <div class="svg-caption">Concrete resists compression well but is weak in tension — this is exactly why steel reinforcement is added.</div>
+      </div>
+
+      <div class="slide">
+        <div class="kicker">8 · Problems due to Workmanship</div>
+        <h4>Segregation, Bleeding, Laitance — the classic trio</h4>
+        <table>
+          <tr><th>Defect</th><th>What it is</th><th>Cause</th><th>Result / Control</th></tr>
+          <tr>
+            <td><b>Segregation</b></td>
+            <td>Separation of components of a heterogeneous mix — distribution no longer uniform.</td>
+            <td>Difference in particle size &amp; specific gravity. Two forms: (1) dry mix → coarse aggregate settles more (2) wet mix → mix too wet.</td>
+            <td>Controlled by suitable grading, correct water-cement ratio, careful handling/transport/placing.</td>
+          </tr>
+          <tr>
+            <td><b>Bleeding</b></td>
+            <td>"Water gain" — some mixing water rises to the surface of freshly placed concrete.</td>
+            <td>Solid components can't hold all the mixing water as they settle downward.</td>
+            <td>Top surface becomes too wet → concrete becomes porous &amp; weak.</td>
+          </tr>
+          <tr>
+            <td><b>Laitance</b></td>
+            <td>Formation of a crust of squeezed-out mortar on the surface of concrete.</td>
+            <td>Caused by bleeding + bad workmanship.</td>
+            <td>Produces a bad / weak concrete.</td>
+          </tr>
+        </table>
+        <div class="note-box"><b>Memory hook:</b> Segregation = solids separate. Bleeding = water escapes upward. Laitance = weak mortar crust left behind (often a consequence of bleeding).</div>
+      </div>
+
+      <div class="slide">
+        <div class="kicker">9 · Properties of Concrete</div>
+        <h4>Strength · Elastic · Durability · Impermeability · Workability</h4>
+        <ul>
+          <li><b>Strength</b> — most valuable property; 4 types: Compressive, Tensile, Flexural, Shear. Gains 70–75% of final strength in <b>28 days</b>, and 90–95% in <b>1 year</b>. Concrete is very weak in tension.</li>
+          <li><b>Elastic properties</b> — Yes, concrete is elastic, but not perfectly elastic at any range of loading.</li>
+          <li><b>Durability</b> — must withstand its designed conditions without deterioration over years.</li>
+          <li><b>Impermeability</b> — permeability affects vulnerability to water and frost.</li>
+          <li><b>Workability</b> — a mix that can be transported, placed, and finished sufficiently without segregation.</li>
+        </ul>
+        <div class="visual-wrap">
+          <svg viewBox="0 0 500 150" width="500">
+            <rect x="60" y="70" width="100" height="60" fill="var(--accent3)" opacity="0.25" stroke="var(--accent3)"/>
+            <text x="110" y="105" text-anchor="middle" font-size="11" fill="var(--text)">Tensional</text>
+            <path d="M75,85 L100,100 L90,120" stroke="var(--bad)" fill="none" stroke-width="2"/>
+            <rect x="220" y="70" width="100" height="60" fill="var(--accent2)" opacity="0.25" stroke="var(--accent2)"/>
+            <text x="270" y="105" text-anchor="middle" font-size="11" fill="var(--text)">Compressional</text>
+            <rect x="380" y="70" width="100" height="60" fill="var(--accent)" opacity="0.25" stroke="var(--accent)"/>
+            <text x="430" y="105" text-anchor="middle" font-size="11" fill="var(--text)">Shear</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="slide">
+        <div class="kicker">10 · Factors affecting Quality</div>
+        <h4>5 factors that examiners love to ask about</h4>
+        <ol>
+          <li><b>Good Workability</b> — governed by water content, max aggregate size, grading, shape &amp; texture. Grading and water-cement ratio must be considered together.</li>
+          <li><b>Moisture content of aggregates</b> — mixes are designed on <i>dry</i> volume (real mix ratio), but field aggregates are often wet → must adjust to get the <b>field mix ratio</b>.</li>
+          <li><b>Water-Cement ratio</b> — <span class="formula">W/C ratio = Weight of water ÷ Weight of cement</span>. There is one ratio that gives maximum strength. Too little water → porous, weak (not workable). Too much water → weak concrete.</li>
+          <li><b>Proportioning of ingredients</b> — see table below.</li>
+          <li><b>Method of mixing</b> — Hand mixing (on a watertight platform/steel/brick surface) vs Machine mixing (mechanical mixer, needed for large quantity + better quality).</li>
+        </ol>
+        <table>
+          <tr><th>Type of construction</th><th>Concrete Ratio</th><th>Grade</th></tr>
+          <tr><td>Foundation &amp; concrete blocks</td><td>1:3:6 or 1:4:8</td><td>M10</td></tr>
+          <tr><td>RCC works — slabs, beams, columns, walls, lintels</td><td>1:2:4 or 1:3:6</td><td>M15</td></tr>
+          <tr><td>Dams, reservoirs, water tanks, sewage plants</td><td>1:1.5:3 or 1:1:4</td><td>—</td></tr>
+        </table>
+      </div>
+
+      <div class="slide">
+        <div class="kicker">11 · Workability — The Slump Test</div>
+        <h4>The most commonly asked practical topic</h4>
+        <p>No test measures workability directly. The <b>Slump Test</b> is an indirect, widely-used site test.</p>
+        <div class="visual-wrap">
+          <svg viewBox="0 0 640 200" width="640">
+            <!-- True -->
+            <polygon points="30,170 70,60 110,60 150,170" fill="var(--accent2)" opacity="0.3" stroke="var(--accent2)"/>
+            <line x1="70" y1="60" x2="70" y2="45" stroke="var(--text-dim)" stroke-dasharray="3,3"/>
+            <line x1="110" y1="60" x2="110" y2="45" stroke="var(--text-dim)" stroke-dasharray="3,3"/>
+            <text x="90" y="190" text-anchor="middle" font-size="12" fill="var(--text)" font-weight="700">True</text>
+            <!-- Zero -->
+            <polygon points="180,170 210,60 250,60 280,170" fill="var(--accent3)" opacity="0.3" stroke="var(--accent3)"/>
+            <text x="230" y="190" text-anchor="middle" font-size="12" fill="var(--text)" font-weight="700">Zero</text>
+            <!-- Collapsed -->
+            <path d="M330,170 Q400,150 470,170 Q400,175 330,170 Z" fill="var(--bad)" opacity="0.3" stroke="var(--bad)"/>
+            <line x1="360" y1="60" x2="360" y2="170" stroke="var(--text-dim)" stroke-dasharray="3,3"/>
+            <line x1="440" y1="60" x2="440" y2="170" stroke="var(--text-dim)" stroke-dasharray="3,3"/>
+            <text x="400" y="190" text-anchor="middle" font-size="12" fill="var(--text)" font-weight="700">Collapsed</text>
+            <!-- Shear -->
+            <polygon points="510,170 545,100 585,60 615,170" fill="var(--accent)" opacity="0.3" stroke="var(--accent)"/>
+            <text x="560" y="190" text-anchor="middle" font-size="12" fill="var(--text)" font-weight="700">Shear</text>
+          </svg>
+        </div>
+        <div class="svg-caption">Only <b>"True" slump</b> is valid under ASTM. Zero/Collapsed/Shear indicate a bad test or bad mix.</div>
+        <p><b>Apparatus (frustum cone):</b> base diameter 8 in (200mm), top diameter 4 in (100mm), height 12 in (300mm), 2 handles, placed on a steel plate.</p>
+        <p><b>Procedure:</b> Fill mold in <b>4 layers</b>, each compacted with <b>25 strokes</b> of a bull-nosed tamping rod (5/8 in dia) → strike top level with trowel → lift mold straight up → measure the subsidence (drop in height) = the slump.</p>
+        <table>
+          <tr><th>Degree of workability</th><th>Slump (mm)</th></tr>
+          <tr><td>Very low</td><td>0–25</td></tr>
+          <tr><td>Low</td><td>25–50</td></tr>
+          <tr><td>Medium</td><td>50–100</td></tr>
+          <tr><td>High</td><td>100–175</td></tr>
+          <tr><td>Very high</td><td>Collapsed</td></tr>
+        </table>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- BRICK -->
+  <section class="page" id="brick">
+    <h2 class="section-title">🟥 Brick — Full Topic Walkthrough</h2>
+
+    <div class="deck">
+
+      <div class="slide">
+        <div class="kicker">1 · Introduction</div>
+        <h4>Brick = an artificial kind of stone made from clay</h4>
+        <p><b>Clay when wet</b> → Plasticity (moldable). <b>Clay when dry</b> → Stone-like hardness.</p>
+        <p><b>Properties of Brick:</b></p>
+        <div class="pill-row" style="margin-bottom:0;">
+          <span class="tag">Load bearing</span>
+          <span class="tag">Decorative facing</span>
+          <span class="tag">Cost effective</span>
+          <span class="tag">Resists heat / insulator</span>
+          <span class="tag">Last longer</span>
+        </div>
+        <p><b>Reason of consistent use:</b> reasonably priced, availability, performance (strong in compression, hard to crash).</p>
+      </div>
+
+      <div class="slide">
+        <div class="kicker">2 · History</div>
+        <h4>From 7500 BC to modern Bangladesh</h4>
+        <div class="timeline">
+          <div class="tl-item"><span class="yr">7500 BC</span><p>Oldest brick found in the upper Tigris region &amp; southeast Anatolia, near Diyarbakir.</p></div>
+          <div class="tl-item"><span class="yr">7000 BC</span><p>Building in brick found at Jericho Community, Palestine (near the Jordan River, West Bank).</p></div>
+          <div class="tl-item"><span class="yr">4000 BC</span><p>Ancient Mesopotamia — Sumerian &amp; Babylonian builders (ziggurats, palaces, city halls).</p></div>
+          <div class="tl-item"><span class="yr">~2560–2540 BC</span><p>Ancient Egypt — Giza Pyramid: stone bricks faced with limestone slab.</p></div>
+          <div class="tl-item"><span class="yr">8th–12th century</span><p>Pala Period of Ancient Bengal — Paharpur (Rajshahi): brick masonry construction.</p></div>
+          <div class="tl-item"><span class="yr">1631–1653</span><p>Mughal India — Taj Mahal: white marble stone for masonry &amp; external surface.</p></div>
+        </div>
+        <p>Other early civilizations that used mud brick: <b>Ancient Egyptians</b> and the <b>Indus Valley Civilization</b> — evident from ruins of <b>Buhen, Mohenjo-daro, and Harappa</b>. Also: <b>Persian and Chinese</b> builders (Great Wall of China).</p>
+        <div class="note-box"><b>In Bangladesh:</b> brick was the major building material historically — <b>Paharpur, Mainamati (Comilla), Satgombuj Mosque (Bagerhat)</b>. Bangladesh's climate does not support long-lasting stone buildings, which is why brick dominates.</div>
+      </div>
+
+      <div class="slide">
+        <div class="kicker">3 · Brick vs Stone (10-point comparison)</div>
+        <h4>Superiority of Brick work over Stone work — classic descriptive Q</h4>
+        <table>
+          <tr><th>#</th><th>Brick</th><th>Stone</th></tr>
+          <tr><td>1</td><td>Good fire-resistant material</td><td>Also fire resistant (similar)</td></tr>
+          <tr><td>2</td><td>Masonry is easy to raise</td><td>Needs skilled masons</td></tr>
+          <tr><td>3</td><td>Regular size/shape → used in definite pattern ("bond")</td><td>No bond</td></tr>
+          <tr><td>4</td><td>Faster progress of masonry</td><td>Slower</td></tr>
+          <tr><td>5</td><td>No dressing required</td><td>Requires dressing</td></tr>
+          <tr><td>6</td><td>Small size — no lifting device needed</td><td>May require lifting device</td></tr>
+          <tr><td>7</td><td>Requires very little mortar</td><td>Requires massive mortar</td></tr>
+          <tr><td>8</td><td>Doesn't create a feeling of massiveness</td><td>Creates a feeling of massiveness</td></tr>
+          <tr><td>9</td><td>Wall thickness ~10 cm</td><td>Wall thickness not less than 38 cm</td></tr>
+          <tr><td>10</td><td>Can be molded into any size/shape easily</td><td>Molding is very difficult &amp; hard</td></tr>
+        </table>
+      </div>
+
+      <div class="slide">
+        <div class="kicker">4 · Chemical Properties of Clay</div>
+        <h4>6 ingredients you must memorize with % and effect</h4>
+        <div class="visual-wrap">
+          <svg viewBox="0 0 560 200" width="560">
+            <rect x="10" y="150" width="60" height="40" fill="var(--accent)" opacity="0.7"/>
+            <text x="40" y="145" text-anchor="middle" font-size="11" fill="var(--text)">Silica 55%</text>
+            <rect x="90" y="120" width="60" height="70" fill="var(--accent2)" opacity="0.7"/>
+            <text x="120" y="115" text-anchor="middle" font-size="11" fill="var(--text)">Alumina 30%</text>
+            <rect x="170" y="175" width="60" height="15" fill="var(--accent3)" opacity="0.7"/>
+            <text x="200" y="170" text-anchor="middle" font-size="10" fill="var(--text)">Iron Oxide 8%</text>
+            <rect x="250" y="180" width="60" height="10" fill="var(--bad)" opacity="0.6"/>
+            <text x="280" y="175" text-anchor="middle" font-size="10" fill="var(--text)">Magnesia 5%</text>
+            <rect x="330" y="188" width="60" height="2" fill="var(--text-dim)"/>
+            <text x="360" y="182" text-anchor="middle" font-size="9" fill="var(--text)">Lime 1%</text>
+            <rect x="410" y="188" width="60" height="2" fill="var(--text-dim)"/>
+            <text x="440" y="182" text-anchor="middle" font-size="9" fill="var(--text)">Organic 1%</text>
+            <line x1="0" y1="190" x2="500" y2="190" stroke="var(--border)"/>
+          </svg>
+        </div>
+        <table>
+          <tr><th>Component</th><th>%</th><th>Effect</th></tr>
+          <tr><td><b>Silica</b></td><td>55%</td><td>Free state (sand/flint) or combined (silicate of alumina). Sand prevents cracking/shrinking/warping. Too much sand → brittle, weak brick.</td></tr>
+          <tr><td><b>Alumina</b></td><td>30%</td><td>Responsible for <b>plasticity</b> (essential for molding), imparts density. Too much → crack &amp; warp on drying.</td></tr>
+          <tr><td><b>Iron Oxide</b></td><td>8%</td><td>Brings <b>durability</b>; causes <b>RED</b> color. &gt;8% → purple (reduced by adding manganese). Manganese + iron oxide → magnesia → <b>yellow</b>.</td></tr>
+          <tr><td><b>Magnesia</b></td><td>5%</td><td>Small quantity decreases shrinkage &amp; causes yellow tint.</td></tr>
+          <tr><td><b>Lime</b></td><td>1%</td><td>Reduces shrinkage during drying, causes effective binding. Excess → brick fuses.</td></tr>
+          <tr><td><b>Organic matter</b></td><td>1%</td><td>Small quantity assists burning. Too much → porous brick after burning.</td></tr>
+        </table>
+      </div>
+
+      <div class="slide">
+        <div class="kicker">5 · Harmful Ingredients of Clay</div>
+        <h4>What ruins a good brick</h4>
+        <ul>
+          <li><b>Iron Pyrites</b> (iron sulfide) — causes crystallization &amp; disintegration of bricks on burning.</li>
+          <li><b>Alkalies</b> (chloride/sulfate of Ca, Mg, Na, K) — produce dark greenish hue during drying; cause fusing, twisting, warping; when they absorb moisture → <b>Efflorescence</b>.</li>
+          <li><b>Stone particles</b> — prevent thorough, uniform mixing; harmful to brick texture.</li>
+          <li><b>Organic matter (excess)</b> — causes brick to be porous &amp; weak after burning.</li>
+          <li><b>Lime (excess)</b> — gets hydrated, swells, causes the brick to split &amp; crumble to pieces.</li>
+        </ul>
+      </div>
+
+      <div class="slide">
+        <div class="kicker">6 · Manufacturing of Brick — the 5-step pipeline</div>
+        <h4>The single most important flowchart in this course</h4>
+        <div class="visual-wrap">
+          <svg viewBox="0 0 680 90" width="680">
+            <g font-size="11" fill="var(--text)" text-anchor="middle">
+              <rect x="0" y="20" width="118" height="50" rx="8" fill="var(--accent)" opacity="0.2" stroke="var(--accent)"/>
+              <text x="59" y="49" font-weight="700">Clay Selection</text>
+              <text x="345" y="15" font-size="0"> </text>
+              <path d="M118,45 L138,45" stroke="var(--text-dim)" stroke-width="2" marker-end="url(#a1)"/>
+              <rect x="140" y="20" width="118" height="50" rx="8" fill="var(--accent2)" opacity="0.2" stroke="var(--accent2)"/>
+              <text x="199" y="43" font-weight="700">Preparation</text>
+              <text x="199" y="58" font-size="9">(Weather·Blend·Temper)</text>
+              <path d="M258,45 L278,45" stroke="var(--text-dim)" stroke-width="2"/>
+              <rect x="280" y="20" width="118" height="50" rx="8" fill="var(--accent3)" opacity="0.2" stroke="var(--accent3)"/>
+              <text x="339" y="49" font-weight="700">Shaping &amp; Molding</text>
+              <path d="M398,45 L418,45" stroke="var(--text-dim)" stroke-width="2"/>
+              <rect x="420" y="20" width="110" height="50" rx="8" fill="var(--bad)" opacity="0.2" stroke="var(--bad)"/>
+              <text x="475" y="49" font-weight="700">Drying</text>
+              <path d="M530,45 L550,45" stroke="var(--text-dim)" stroke-width="2"/>
+              <rect x="552" y="20" width="128" height="50" rx="8" fill="var(--accent)" opacity="0.3" stroke="var(--accent)"/>
+              <text x="616" y="43" font-weight="700">Burning</text>
+              <text x="616" y="58" font-size="9">→ BRICK</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="slide">
+        <div class="kicker">6a · Step 1 — Selection of Clay</div>
+        <ul>
+          <li>Clay should be free from harmful ingredients.</li>
+          <li>Sedimentary deposit of clay is suitable.</li>
+          <li>Essential to make a few sample bricks first → test them → then adjust the proportion of clay.</li>
+        </ul>
+      </div>
+
+      <div class="slide">
+        <div class="kicker">6b · Step 2 — Preparation of Brick Clay</div>
+        <h4>Weathering → Blending → Tempering</h4>
+        <div class="two-col">
+          <div class="note-box"><b>Weathering:</b> Earth is excavated and spread out in the sun for some time for more plasticity &amp; strength. Clay is kept moist. <b>100 cft of clay → 1000 bricks.</b></div>
+          <div class="note-box"><b>Blending:</b> Quality of clay improved by adding ingredients (sand, lime, alumina, magnesia) if there is a deficit/shortage.</div>
+        </div>
+        <div class="note-box" style="margin-top:10px;"><b>Tempering:</b> Clay is cut, slashed, and worked with a spade, trodden/crushed to make it soft. Water added gradually → clay becomes homogeneous with uniform consistency.</div>
+        <h4 class="sub">Pug Mill (used for Tempering)</h4>
+        <ul>
+          <li>A <b>conical vessel of wrought iron</b>, 5 feet 6 inches tall (2'6" buried in the ground).</li>
+          <li>A central <b>revolving shaft</b> attached with horizontal blades, composed of vertical wedge-shaped steel knives.</li>
+          <li>Clay fed from the top; shaft rotated by bullocks or mechanical power.</li>
+          <li>After tempering, clay is forced out through an aperture at the base of the mill.</li>
+        </ul>
+      </div>
+
+      <div class="slide">
+        <div class="kicker">6c · Step 3 — Brick Shaping &amp; Molding</div>
+        <ul>
+          <li>Molds are rectangular boxes — top/bottom made of hardwood (sometimes lined with iron for accurate molding). Can also be made fully of iron.</li>
+          <li><b>Internal dimensions are kept 10% larger</b> than the actual burnt brick size, to allow for shrinkage during burning.</li>
+        </ul>
+        <table>
+          <tr><th>Ground Molding</th><th>Table Molding</th></tr>
+          <tr><td>Done on the ground</td><td>Done on a table</td></tr>
+          <tr><td>Wooden mold used</td><td>Iron mold used</td></tr>
+          <tr><td>Not as regular in shape</td><td>Rich in regularity of shape &amp; edges</td></tr>
+          <tr><td>Sharp corners not possible</td><td>Sharp corners possible</td></tr>
+        </table>
+        <p>In both cases a <b>pallet board</b> (thin wood, slightly larger than the mold) is placed on top of the mold; the mold + clay is lifted and flipped upside down, then the mold is lifted off leaving the wet brick. Water, ashes, or sand are used on the mold surface to prevent clay sticking.</p>
+        <div class="note-box"><b>Machine Molding — two types:</b><br>
+        (a) <b>Plastic clay machine:</b> Crushing roller → horizontal pug mill → molding box → wire-cut machine (gives uniform size &amp; density).<br>
+        (b) <b>Dry clay machine:</b> Stone-like clay → crushing machine → powder + water → plastic paste → rough shape → reshape (bricks become hard &amp; compact).</div>
+      </div>
+
+      <div class="slide">
+        <div class="kicker">6d · Step 4 — Brick Drying</div>
+        <p><b>Reason:</b> bricks need to be hard enough to handle and stock in the burning kiln without injury.</p>
+        <ul>
+          <li>Molded bricks are first placed on their edges for some time.</li>
+          <li>Then piled in an open order in a long row — length and breadth of the stack kept equal.</li>
+          <li>Done on a raised platform; surroundings sanded to keep the place dry.</li>
+          <li>Thatched roof or plastic used to provide shade and protect from rain.</li>
+          <li>Brick molding is generally suspended during monsoon.</li>
+          <li>Drying generally takes <b>5–12 days</b>, depending on local climate.</li>
+        </ul>
+        <div class="warn-box"><b>Machine-made bricks:</b> dried by circulating hot air/gas around them. Special care needed — <b>quick drying may cause cracks.</b></div>
+      </div>
+
+      <div class="slide">
+        <div class="kicker">6e · Step 5 — Brick Burning</div>
+        <p><b>Reasons for burning:</b> (a) impart hardness &amp; strength, (b) make them less absorbent, (c) increase durability.</p>
+        <div class="warn-box"><b>Special care:</b> under-burnt bricks are <b>soft</b>; over-burnt bricks become <b>vitrified</b>.</div>
+        <p>Bricks are burnt in clamps or kilns, temperature raised to about <b>2100°F</b>.</p>
+        <ul>
+          <li>At ~<b>1200°F</b>: organic matter in the bricks is oxidized and disappears.</li>
+          <li>At ~<b>2100°F</b>: major chemical changes occur — particles of Alumina and sand bind together, increasing density &amp; strength. Burning of alumina + sand produces a small quantity of <b>fusible glass</b>. As temperature rises further, the amount of fusible glass increases and the bricks are said to be <b>vitrified</b>.</li>
+        </ul>
+
+        <h3 class="sub">Two types of burning</h3>
+        <div class="two-col">
+          <div class="note-box">
+            <b>1. Clamp / Pazawah Burning</b><br>
+            Fuel: grass, cow dung, wood chips, rice-husks, jute-sticks, gas.<br>
+            Bricks + fuel placed in alternate layers; whole surface plastered with mud.<br>
+            Clamp size: ~30' × 40', height 8'–12', on sloping ground (~30°).<br>
+            Fired from below; violent flame outbursts controlled by throwing earth.<br>
+            Takes <b>over a month</b>; bricks are <b>not uniformly burnt</b>.<br>
+            <b>Now obsolete — used only in rural areas.</b>
+          </div>
+          <div class="note-box">
+            <b>2. Kiln Burning</b><br>
+            Preferred for manufacturing bricks in <b>larger quantity</b>.<br>
+            Regular walled structure with proper heating arrangements.<br>
+            A good kiln supplies max well-burnt, high-class bricks with least fuel consumption.
+          </div>
+        </div>
+
+        <h3 class="sub">Hoffman's Kiln — memorize these numbers</h3>
+        <div class="visual-wrap">
+          <svg viewBox="0 0 320 320" width="280">
+            <circle cx="160" cy="160" r="140" fill="none" stroke="var(--accent)" stroke-width="3"/>
+            <circle cx="160" cy="160" r="90" fill="none" stroke="var(--accent2)" stroke-width="2" stroke-dasharray="4,3"/>
+            <circle cx="160" cy="160" r="14" fill="var(--accent3)" opacity="0.4"/>
+            <text x="160" y="165" text-anchor="middle" font-size="10" fill="var(--text)">Chimney</text>
+            <!-- 8 compartments dividers -->
+            <g stroke="var(--border)" stroke-width="2">
+              <line x1="160" y1="20" x2="160" y2="300"/>
+              <line x1="20" y1="160" x2="300" y2="160"/>
+              <line x1="61" y1="61" x2="259" y2="259"/>
+              <line x1="61" y1="259" x2="259" y2="61"/>
+            </g>
+            <text x="160" y="45" text-anchor="middle" font-size="10" fill="var(--text)">1</text>
+            <text x="230" y="80" text-anchor="middle" font-size="10" fill="var(--text)">2</text>
+            <text x="270" y="160" text-anchor="middle" font-size="10" fill="var(--text)">3</text>
+            <text x="230" y="240" text-anchor="middle" font-size="10" fill="var(--text)">4</text>
+            <text x="160" y="285" text-anchor="middle" font-size="10" fill="var(--text)">5</text>
+            <text x="90" y="240" text-anchor="middle" font-size="10" fill="var(--text)">6</text>
+            <text x="50" y="160" text-anchor="middle" font-size="10" fill="var(--text)">7</text>
+            <text x="90" y="80" text-anchor="middle" font-size="10" fill="var(--text)">8</text>
+          </svg>
+        </div>
+        <ul>
+          <li><b>Circular</b> in plan; an <b>annular chamber</b> divided by brick partitions with small openings.</li>
+          <li>Each compartment has a door opening outward for loading/unloading (kept closed with dried bricks + mud/sand when in use).</li>
+          <li>Holes at the top of each compartment to supply fuel.</li>
+          <li>At any time, each compartment performs a different function — this makes it a <b>continuous kiln</b>.</li>
+        </ul>
+        <div class="note-box"><b>Procedure snapshot:</b> Compartment 1 = being filled with unburnt bricks · Compartment 2 = burnt, cooled, being unloaded · Compartments 3 &amp; 4 = already burnt, cooling down · Compartments 5 &amp; 6 = being supplied with fuel · Compartments 7 &amp; 8 = being dried &amp; preheated.</div>
+        <div class="formula">36 ft long × 15 ft width × 8 ft height → 25,000 bricks / compartment<br>8 compartments → 200,000 bricks in 12 days → ~6 million bricks / year</div>
+        <p><b>Advantages of Hoffman's Kiln:</b> economic fuel consumption, uniform burning, regulation of heat, preheating of unburnt brick, higher percentage of good brick.</p>
+        <h3 class="sub">Trench Kiln</h3>
+        <p>Continuous in operation. A tunnel, generally <b>200 ft long, 18–24 ft wide, 6–8 ft deep</b>; rectangular, oval, or circular in plan. Length depends on the site available and the number of bricks required.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FLASHCARDS -->
+  <section class="page" id="flashcards">
+    <h2 class="section-title">🃏 Flashcards — tap to flip</h2>
+    <p style="color:var(--text-dim);">Quick-fire recall for the last 20 minutes before the exam. Click any card to reveal the answer.</p>
+    <div class="flash-grid" id="flashGrid"></div>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="page" id="quiz">
+    <h2 class="section-title">📝 Mock Quiz — Professor Mode</h2>
+    <p style="color:var(--text-dim);">Answer each question — feedback and the correct/model answer appear immediately. Mixed formats: MCQ, True/False, Fill-in-the-blank, and Descriptive.</p>
+    <div class="pill-row" id="quizFilter">
+      <button class="active" data-filter="all">All</button>
+      <button data-filter="concrete">Concrete only</button>
+      <button data-filter="brick">Brick only</button>
+    </div>
+    <div class="quiz-progress">
+      <span>Answered: <span id="quizAnswered">0</span> / <span id="quizTotal">0</span></span>
+      <span>Score: <span id="quizScore">0</span></span>
+    </div>
+    <div id="quizContainer"></div>
+  </section>
+
+</div>
+
+<footer>Built from your Building Technology I lecture slides &amp; reading materials (AUST, ARC 2301) · Good luck! 🍀</footer>
+
+<svg width="0" height="0"><defs>
+  <marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="var(--accent3)"/></marker>
+  <marker id="a1" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="var(--text-dim)"/></marker>
+</defs></svg>
+
+<script>
+// ---------- THEME ----------
+const themeToggle = document.getElementById('themeToggle');
+function applyTheme(t){
+  document.documentElement.setAttribute('data-theme', t);
+  themeToggle.textContent = t === 'dark' ? '☀️ Light mode' : '🌙 Dark mode';
+  localStorage.setItem('bt-theme', t);
+}
+let savedTheme = localStorage.getItem('bt-theme') || 'light';
+applyTheme(savedTheme);
+themeToggle.addEventListener('click', ()=>{
+  const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  applyTheme(cur);
+});
+
+// ---------- NAV ----------
+function goTo(target){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(target).classList.add('active');
+  document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('active', b.dataset.target===target));
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+document.querySelectorAll('nav.tabs button').forEach(b=>b.addEventListener('click', ()=>goTo(b.dataset.target)));
+document.querySelectorAll('.quicklinks a').forEach(a=>a.addEventListener('click', (e)=>{e.preventDefault(); goTo(a.dataset.target);}));
+
+// ---------- FLASHCARDS ----------
+const flashcards = [
+  ["Concrete = ?","Binding material + Inert material (Aggregate) + Water"],
+  ["Fine aggregate max size?","3/16 inch (4.76mm)"],
+  ["Coarse aggregate size range?","3/16 inch to 2 inches"],
+  ["Lime concrete ratio?","1 : 2 : 5 (Lime : Surki : Khoa/Stone)"],
+  ["Cement concrete ratio?","1 : 2 : 4 or 1 : 3 : 6"],
+  ["% of concrete volume occupied by aggregates?","Three quarters (75%)"],
+  ["Who invented Portland Cement, and when?","Joseph Aspdin, England, 1824"],
+  ["What is Pozzolanic concrete?","Volcanic ash + Lime + Small stone/broken tile + Water — used by Romans"],
+  ["Concrete must be used within how many minutes of mixing?","45 minutes"],
+  ["Curing duration for concrete?","28 days (gains 70-75% strength by then)"],
+  ["Concrete's biggest weakness?","Low tensile strength"],
+  ["Segregation is caused by?","Difference in particle size & specific gravity of mix components"],
+  ["Bleeding is also known as?","Water gain / water increase"],
+  ["Laitance is caused by?","Bleeding + bad workmanship"],
+  ["4 types of concrete strength?","Compressive, Tensile, Flexural, Shear"],
+  ["Slump cone dimensions?","Base 8in(200mm), top 4in(100mm), height 12in(300mm)"],
+  ["Slump test: layers & strokes?","4 layers, 25 strokes each with tamping rod"],
+  ["Only ASTM-valid slump type?","True slump"],
+  ["Water-cement ratio formula?","Weight of water ÷ Weight of cement"],
+  ["Brick is made from?","Baked clay — an artificial kind of stone"],
+  ["Clay wet vs dry property?","Wet = Plasticity, Dry = Stone-like hardness"],
+  ["Silica % in clay & role?","55% — prevents cracking/shrinking/warping (in free/sand form)"],
+  ["Alumina % in clay & role?","30% — gives plasticity for molding; too much causes cracking/warping"],
+  ["Iron oxide % in clay & role?","8% — gives durability, causes RED color"],
+  ["What causes yellow tint in bricks?","Magnesia (or manganese + iron oxide)"],
+  ["What causes purple bricks?","More than 8% iron oxide"],
+  ["Oldest brick found where & when?","Upper Tigris region / SE Anatolia near Diyarbakir, 7500 BC"],
+  ["Brick found at Jericho — when?","7000 BC, Palestine"],
+  ["Brick wall min thickness vs stone?","Brick ~10cm; Stone not less than 38cm"],
+  ["3 stages of Brick Clay Preparation?","Weathering, Blending, Tempering"],
+  ["100 cft of clay produces?","1000 bricks"],
+  ["What is a Pug Mill used for?","Tempering clay — conical wrought iron vessel with revolving shaft & steel knives"],
+  ["Internal mold size vs actual brick?","10% larger, to allow for shrinkage during burning"],
+  ["Ground molding vs Table molding?","Ground = wooden mold, less regular; Table = iron mold, sharp regular edges"],
+  ["How long does brick drying take?","5–12 days depending on climate"],
+  ["Temperature for brick burning?","Raised to about 2100°F"],
+  ["What happens to bricks at 1200°F?","Organic matter oxidizes and disappears"],
+  ["What does 'vitrified' mean?","Bricks with increased fusible glass content from high burning temperature"],
+  ["Clamp burning duration?","Over a month; bricks not uniformly burnt; now obsolete"],
+  ["Hoffman's Kiln shape?","Circular in plan, annular chamber"],
+  ["Hoffman's Kiln dimensions & output?","36ft × 15ft × 8ft — 25,000 bricks/compartment, 8 compartments = 200,000 bricks/12 days"],
+  ["Trench kiln dimensions?","~200 ft long, 18–24 ft wide, 6–8 ft deep"],
+  ["Harmful ingredient that causes efflorescence?","Alkalies (chloride/sulfate of Ca, Mg, Na, K)"],
+];
+
+const flashGrid = document.getElementById('flashGrid');
+flashcards.forEach(([q,a])=>{
+  const card = document.createElement('div');
+  card.className='flashcard';
+  card.innerHTML = `<div class="flashcard-inner">
+    <div class="flashcard-face flashcard-front">${q}</div>
+    <div class="flashcard-face flashcard-back">${a}</div>
+  </div>`;
+  card.addEventListener('click', ()=>card.classList.toggle('flipped'));
+  flashGrid.appendChild(card);
+});
+
+// ---------- QUIZ ----------
+const quizData = [
+  {topic:'concrete', type:'mcq', q:'What are the three components of concrete?', options:['Cement, Sand, Gravel','Binding material, Inert material, Water','Lime, Surki, Khoa','Cement, Water, Steel'], correct:1, explain:'Concrete = Binding material (cement/lime) + Inert material (aggregate) + Water.'},
+  {topic:'concrete', type:'mcq', q:'The fine aggregate should not be larger than:', options:['1 inch','3/16 inch (4.76mm)','2 inches','1/2 inch'], correct:1, explain:'Fine aggregates must be ≤ 3/16 inch (4.76mm) in diameter.'},
+  {topic:'concrete', type:'mcq', q:'Lime concrete is typically mixed in what ratio (Lime:Surki:Khoa/Stone)?', options:['1:2:4','1:3:6','1:2:5','1:1:2'], correct:2, explain:'Lime Concrete = Lime + Surki + Khoa/Stone in ratio 1:2:5 unless otherwise specified.'},
+  {topic:'concrete', type:'mcq', q:'Which of these is NOT an advantage of concrete?', options:['Economical when ingredients available','High tensile strength','Fire safety','Long life with low maintenance'], correct:1, explain:'Concrete actually has LOW tensile strength — this is a limitation, not an advantage.'},
+  {topic:'concrete', type:'tf', q:'Concrete gains about 90-95% of its final strength within just 28 days.', options:['True','False'], correct:1, explain:'False — concrete gains 70-75% of final strength in 28 days, and 90-95% in about ONE YEAR.'},
+  {topic:'concrete', type:'tf', q:'Segregation and Bleeding mean the same thing.', options:['True','False'], correct:1, explain:'False — Segregation is separation of mix components generally (coarse settling); Bleeding is specifically water rising to the surface (a form of segregation, but distinct).'},
+  {topic:'concrete', type:'fib', q:'Fill in the blank: Concrete must be used within ______ minutes of mixing, or it should be discarded.', answer:'45', explain:'Concrete should be prepared in small quantities usable within 45 minutes; leftover/overnight concrete should never be used.'},
+  {topic:'concrete', type:'fib', q:'Fill in the blank: In the slump test, the mold is filled in ______ layers, each compacted with 25 strokes.', answer:'4', explain:'The slump cone is filled in 4 layers, each compacted with 25 strokes of a bull-nosed tamping rod.'},
+  {topic:'concrete', type:'mcq', q:'Which slump type is the only one considered valid under ASTM standards?', options:['Zero slump','Shear slump','Collapsed slump','True slump'], correct:3, explain:'Only "True" slump is allowable under ASTM; Zero, Collapsed, and Shear indicate problems with the mix or test.'},
+  {topic:'concrete', type:'mcq', q:'The water-cement ratio is calculated as:', options:['Weight of cement ÷ Weight of water','Weight of water ÷ Weight of cement','Volume of water ÷ Volume of aggregate','Weight of water ÷ Weight of aggregate'], correct:1, explain:'Water-cement ratio = Weight of water / Weight of cement, usually expressed as a decimal fraction.'},
+  {topic:'concrete', type:'desc', q:'Describe the difference between Segregation, Bleeding, and Laitance in concrete, including their causes.', answer:'Segregation is the separation of components of a heterogeneous mixture so distribution is no longer uniform, caused by differences in particle size and specific gravity of mix components (occurs in mixes that are too dry — coarse aggregate settles more — or too wet). Bleeding is a specific form of segregation where mixing water rises to the surface of freshly placed concrete because the solid components cannot hold all the mixing water as they settle; this makes the top surface too wet, weak, and porous. Laitance is the formation of a crust of squeezed-out mortar on the concrete surface, caused by bleeding combined with bad workmanship, and it produces a weak/bad concrete surface.'},
+  {topic:'concrete', type:'desc', q:'Explain why concrete is strong in compression but weak in tension, and how this limitation is addressed in construction.', answer:'Concrete is an artificial stone formed by binding aggregates with cement/lime paste; this rigid, brittle matrix resists crushing forces (compression) very well because the aggregate particles interlock and transfer load efficiently. However, it has very low tensile strength because the hardened cement paste has poor resistance to being pulled apart — even small tensile stresses cause micro-cracking. This is why concrete is one of the "Limitations" listed: low tensile strength, low ductility, susceptibility to cracking. In practice, this is addressed by adding steel reinforcement (reinforced concrete), since steel is strong in tension — the two materials complement each other structurally.'},
+  {topic:'concrete', type:'mcq', q:'According to the proportioning table, which ratio is typically used for RCC works like slabs, beams, and columns?', options:['1:3:6 or 1:4:8','1:1.5:3 or 1:1:4','1:2:4 or 1:3:6','1:1:1'], correct:2, explain:'RCC works (slabs, beams, columns, walls, lintels) typically use 1:2:4 or 1:3:6 (roughly M15 grade).'},
+  {topic:'concrete', type:'mcq', q:'Which factor is NOT one of the "Factors affecting quality of Concrete" listed in the lecture?', options:['Good workability','Moisture content of aggregates','Color of formwork','Method of mixing'], correct:2, explain:'The 5 factors are: workability, moisture content of aggregates, water-cement ratio, proportioning of ingredients, method of mixing. Formwork color is not one of them.'},
+
+  {topic:'brick', type:'mcq', q:'Brick is best described as:', options:['A natural stone','An artificial kind of stone made by baking clay','A cement product','A type of lime concrete'], correct:1, explain:'Brick: an artificial kind of stone made by baking clay.'},
+  {topic:'brick', type:'mcq', q:'Where was the oldest known brick (7500 BC) found?', options:['Jericho, Palestine','Giza, Egypt','Upper Tigris region / SE Anatolia near Diyarbakir','Paharpur, Bangladesh'], correct:2, explain:'The oldest brick (7500 BC) was found in the upper Tigris region and southeast Anatolia, close to Diyarbakir.'},
+  {topic:'brick', type:'mcq', q:'Which chemical component of clay is responsible for plasticity, essential for molding?', options:['Silica','Alumina','Magnesia','Iron oxide'], correct:1, explain:'Alumina (30%) is responsible for the plasticity property of clay, essential for molding; too much causes crack/warp in drying.'},
+  {topic:'brick', type:'mcq', q:'What gives brick its red color?', options:['Silica','Lime','Iron oxide','Organic matter'], correct:2, explain:'Iron oxide (8%) brings durability and causes the brick color to be RED. More than 8% causes purple.'},
+  {topic:'brick', type:'tf', q:'Brick masonry requires massive amounts of mortar, more than stone masonry.', options:['True','False'], correct:1, explain:'False — it is the opposite: brick work requires very little mortar, while stone work requires massive mortar.'},
+  {topic:'brick', type:'tf', q:'Internal mold dimensions are kept 10% larger than the actual burnt brick size.', options:['True','False'], correct:0, explain:'True — this accounts for shrinkage during burning.'},
+  {topic:'brick', type:'fib', q:'Fill in the blank: 100 cft (cubic feet) of clay produces about ______ bricks.', answer:'1000', explain:'100 cft of clay produces roughly 1000 bricks (from the Weathering stage notes).'},
+  {topic:'brick', type:'fib', q:'Fill in the blank: Bricks are burnt in clamps or kilns at a temperature of about ______ °F.', answer:'2100', explain:'Bricks are burnt at a temperature raised to about 2100°F, at which major chemical changes (vitrification) occur.'},
+  {topic:'brick', type:'mcq', q:'What are the three stages of Preparation of Brick Clay?', options:['Digging, Cutting, Burning','Weathering, Blending, Tempering','Molding, Drying, Firing','Selection, Testing, Packing'], correct:1, explain:'Preparation of Brick Clay = Weathering → Blending → Tempering.'},
+  {topic:'brick', type:'mcq', q:'The Pug Mill is used for which stage of brick preparation?', options:['Weathering','Blending','Tempering','Burning'], correct:2, explain:'The Pug Mill (a conical wrought-iron vessel with a revolving shaft of steel knives) is used for Tempering the clay.'},
+  {topic:'brick', type:'mcq', q:'Which type of brick burning is now considered obsolete and used only in rural areas?', options:['Kiln burning','Hoffman\'s Kiln','Clamp / Pazawah burning','Trench kiln'], correct:2, explain:'Clamp/Pazawah burning takes over a month, produces unevenly burnt bricks, and is now obsolete — used mainly in rural areas.'},
+  {topic:'brick', type:'mcq', q:'Hoffman\'s Kiln is described as which shape in plan?', options:['Rectangular','Circular, with an annular chamber','Triangular','Oval only'], correct:1, explain:'Hoffman\'s Kiln is circular in plan, consisting of an annular chamber divided by brick partitions with small openings — a continuous kiln.'},
+  {topic:'brick', type:'mcq', q:'How many bricks can one compartment of a Hoffman\'s Kiln (36ft × 15ft × 8ft) hold?', options:['10,000','15,000','25,000','50,000'], correct:2, explain:'Each compartment holds 25,000 bricks; with 8 compartments, that\'s 200,000 bricks in 12 days.'},
+  {topic:'brick', type:'mcq', q:'Which harmful clay ingredient specifically causes crystallization and disintegration of bricks on burning?', options:['Alkalies','Iron Pyrites','Stone particles','Lime'], correct:1, explain:'Iron Pyrites (iron sulfide) causes crystallization and disintegration of bricks during burning.'},
+  {topic:'brick', type:'desc', q:'List and explain any five points showing the superiority of Brick work over Stone work.', answer:'(1) Brick masonry is easy to raise, while stone masonry requires skilled masons. (2) Bricks have a regular size and shape, so they are laid in a definite pattern known as a "bond," while stone masonry has no bond. (3) Progress of brick masonry is faster than stone masonry. (4) Stone work requires dressing, while brick work does not require dressing. (5) Bricks are small in size, so no lifting device is required, while heavy stones may require lifting devices. Additional points: brick work requires very little mortar (stone requires massive mortar); brick wall thickness can be as low as 10cm vs stone\'s minimum 38cm; and bricks can be molded into any size or shape easily, while stone molding is difficult and hard.'},
+  {topic:'brick', type:'desc', q:'Describe the complete brick manufacturing process from clay selection to the finished brick.', answer:'1) Selection of Clay — clay must be free of harmful ingredients, sedimentary deposits are suitable, and sample bricks are tested before adjusting proportions. 2) Preparation of Brick Clay — Weathering (excavated clay spread in the sun to gain plasticity and strength, kept moist; 100 cft clay yields 1000 bricks), Blending (adding sand/lime/alumina/magnesia to correct deficiencies), and Tempering (clay cut, worked, and mixed with gradually added water in a Pug Mill until homogeneous). 3) Brick Shaping and Molding — using rectangular wood or iron molds (10% larger than the final brick to allow for shrinkage), either by Hand Molding (Ground or Table molding) or Machine Molding (Plastic clay machine or Dry clay machine). 4) Brick Drying — molded bricks are placed on edge, then stacked in open rows on a raised, sanded, shaded platform for 5-12 days to harden them enough for handling. 5) Brick Burning — bricks are burnt in a clamp or kiln at temperatures up to about 2100°F; organic matter oxidizes around 1200°F, and at 2100°F alumina and sand particles fuse together (vitrification), producing hardness, strength, reduced absorbency, and durability. The result is the finished BRICK.'},
+  {topic:'brick', type:'desc', q:'What are the harmful ingredients that can be present in clay, and what problems does each cause?', answer:'Iron Pyrites (iron sulfide) causes crystallization and disintegration of bricks on burning. Alkalies (chlorides and sulfates of calcium, magnesium, sodium and potassium) produce a dark greenish hue on the brick surface during drying, cause the brick to fuse, twist, and warp, and when they absorb moisture they cause Efflorescence (white salt deposits). Stone particles prevent the clay from being mixed thoroughly and uniformly, which is harmful to the brick texture. Excess organic matter causes the brick to become porous and weak after burning. Excess lime gets hydrated and swells, causing the brick to split and crumble to pieces.'},
+];
+
+let userAnswers = {};
+let score = 0;
+let answeredCount = 0;
+
+function renderQuiz(filter='all'){
+  const container = document.getElementById('quizContainer');
+  container.innerHTML='';
+  let visibleCount = 0;
+  quizData.forEach((item, idx)=>{
+    if(filter!=='all' && item.topic!==filter) return;
+    visibleCount++;
+    const card = document.createElement('div');
+    card.className='qcard';
+    card.dataset.idx = idx;
+    let inner = `<div class="qmeta"><span class="qnum">Q${visibleCount}</span><span class="tag">${item.topic==='concrete'?'🧱 Concrete':'🟥 Brick'}</span><span class="tag">${item.type.toUpperCase()}</span></div>
+    <div class="qtext">${item.q}</div>`;
+
+    if(item.type==='mcq'){
+      inner += `<div class="options">`;
+      item.options.forEach((opt,i)=>{
+        inner += `<button class="opt" data-i="${i}">${String.fromCharCode(65+i)}. ${opt}</button>`;
+      });
+      inner += `</div><div class="feedback" data-fb></div>`;
+    } else if(item.type==='tf'){
+      inner += `<div class="tf-row">`;
+      item.options.forEach((opt,i)=>{
+        inner += `<button class="opt" data-i="${i}">${opt}</button>`;
+      });
+      inner += `</div><div class="feedback" data-fb></div>`;
+    } else if(item.type==='fib'){
+      inner += `<div class="fib-row"><input type="text" placeholder="Type your answer..." data-fib><button data-submit>Check</button></div>
+      <div class="feedback" data-fb></div>`;
+    } else if(item.type==='desc'){
+      inner += `<button class="desc-btn" data-reveal>Show Model Answer</button>
+      <div class="answer-reveal" data-answer>${item.answer}</div>`;
+    }
+    card.innerHTML = inner;
+    container.appendChild(card);
+
+    // wire events
+    if(item.type==='mcq' || item.type==='tf'){
+      card.querySelectorAll('.opt').forEach(btn=>{
+        btn.addEventListener('click', ()=>{
+          if(card.dataset.done) return;
+          card.dataset.done='1';
+          const chosen = parseInt(btn.dataset.i);
+          const opts = card.querySelectorAll('.opt');
+          opts.forEach(o=>o.setAttribute('disabled','true'));
+          opts[item.correct].classList.add('correct');
+          if(chosen !== item.correct) btn.classList.add('wrong');
+          const fb = card.querySelector('[data-fb]');
+          fb.classList.add('show');
+          if(chosen === item.correct){
+            fb.classList.add('right');
+            fb.textContent = '✔ Correct! ' + item.explain;
+            score++;
+          } else {
+            fb.classList.add('wrong');
+            fb.textContent = '✘ Not quite. ' + item.explain;
+          }
+          answeredCount++;
+          updateProgress();
+        });
+      });
+    } else if(item.type==='fib'){
+      const submit = card.querySelector('[data-submit]');
+      const input = card.querySelector('[data-fib]');
+      const submitFn = ()=>{
+        if(card.dataset.done) return;
+        card.dataset.done='1';
+        input.setAttribute('disabled','true');
+        submit.setAttribute('disabled','true');
+        const val = input.value.trim().toLowerCase();
+        const correctVal = item.answer.toLowerCase();
+        const fb = card.querySelector('[data-fb]');
+        fb.classList.add('show');
+        const isRight = val === correctVal || val.includes(correctVal);
+        if(isRight){
+          fb.classList.add('right');
+          fb.textContent = `✔ Correct! Answer: ${item.answer}. ${item.explain}`;
+          score++;
+        } else {
+          fb.classList.add('wrong');
+          fb.textContent = `✘ Correct answer: ${item.answer}. ${item.explain}`;
+        }
+        answeredCount++;
+        updateProgress();
+      };
+      submit.addEventListener('click', submitFn);
+      input.addEventListener('keydown', e=>{ if(e.key==='Enter') submitFn(); });
+    } else if(item.type==='desc'){
+      const btn = card.querySelector('[data-reveal]');
+      btn.addEventListener('click', ()=>{
+        const ans = card.querySelector('[data-answer]');
+        ans.classList.toggle('show');
+        if(!card.dataset.done){
+          card.dataset.done='1';
+          answeredCount++;
+          updateProgress();
+        }
+      });
+    }
+  });
+  document.getElementById('quizTotal').textContent = visibleCount;
+}
+
+function updateProgress(){
+  document.getElementById('quizAnswered').textContent = answeredCount;
+  document.getElementById('quizScore').textContent = score;
+}
+
+document.querySelectorAll('#quizFilter button').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    document.querySelectorAll('#quizFilter button').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    score=0; answeredCount=0; updateProgress();
+    renderQuiz(b.dataset.filter);
+  });
+});
+
+renderQuiz('all');
+</script>
+</body>
+</html>
